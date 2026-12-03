@@ -10,4 +10,4 @@ The latest compiled versions are:
 - [ACRE-Editor-latest](dist/ACRE-Editor-latest.zip): the GUI protocol editor.
 - [MAS-ACRE-latest](dist/MAS-ACRE-latest.jar): the JAR file for the ACRE classes.
 
-The latest documentation can be found at http://lill.is/site/acre.html
+The latest documentation can be found at [docs/README.md](docs/README.md).
