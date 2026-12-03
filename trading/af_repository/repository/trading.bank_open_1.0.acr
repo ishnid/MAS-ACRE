@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.bank</namespace>
+   <name>open</name>
+   <version>1.0</version>
+   <states>
+      <state name="requested"/>
+      <state name="agreed"/>
+      <state name="start"/>
+      <state name="failed"/>
+      <state name="done"/>
+      <state name="refused"/>
+   </states>
+   <transitions>
+      <transition content="openAccount" from-state="start" performative="request" receiver="?bank" sender="?player" to-state="requested"/>
+      <transition content="openAccount" from-state="requested" performative="agree" receiver="?player" sender="?bank" to-state="agreed"/>
+      <transition content="openAccount" from-state="agreed" performative="failure" receiver="?player" sender="?bank" to-state="failed"/>
+      <transition content="openAccount" from-state="requested" performative="refuse" receiver="?player" sender="?bank" to-state="refused"/>
+      <transition content="openedAccount(?id, ?amount)" from-state="agreed" performative="inform" receiver="?player" sender="?bank" to-state="done"/>
+   </transitions>
+</protocol>

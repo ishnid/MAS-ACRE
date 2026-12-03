@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.broker</namespace>
+   <name>price</name>
+   <version>1.0</version>
+   <states>
+      <state name="start"/>
+      <state name="failed"/>
+      <state name="done"/>
+      <state name="queried"/>
+   </states>
+   <transitions>
+      <transition content="price(?stock)" from-state="queried" performative="failure" receiver="?player" sender="?broker" to-state="failed"/>
+      <transition content="price(?stock, ?price)" from-state="queried" performative="inform" receiver="?player" sender="?broker" to-state="done"/>
+      <transition content="price(?stock)" from-state="start" performative="query-ref" receiver="?broker" sender="?player" to-state="queried"/>
+   </transitions>
+</protocol>

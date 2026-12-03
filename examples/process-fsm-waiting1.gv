@@ -1,0 +1,14 @@
+digraph finite_state_machine {
+   rankdir=LR;
+   size="8,5";
+   node [shape = circle, label="Waiting\n?initiator=processor,\n?respondent=manager", color="red" ]; LR_1;
+   node [shape = circle, label="Requested", color="black" ]; LR_2;
+   node [shape = none, label = "" ]; LR_3;
+   node [shape = circle, label="Start", color="black" ]; LR_4;
+   node [shape = doublecircle, label="End", color="black" ]; LR_5;
+   LR_4 -> LR_1 [ label = "performative: inform\nsender: ?initiator\nreceiver: ?respondent\ncontent: ready" ];
+   LR_1 -> LR_2 [ label = <performative: request<br/>sender: <font color="red">manager</font><br/>receiver: <font color="red">processor</font><br/>content: process(??docid)> ];
+   LR_2 -> LR_1 [ label = <performative: inform<br/>sender: <font color="red">processor</font><br/>receiver: <font color="red">manager</font><br/>content: processed(?docid)> ];
+   LR_2 -> LR_5 [ label = <performative: refuse<br/>sender: <font color="red">processor</font><br/>receiver: <font color="red">manager</font><br/>process(?docid> ];
+   LR_3 -> LR_4 [ label = "" ];
+}

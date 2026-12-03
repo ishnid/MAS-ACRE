@@ -1,0 +1,12 @@
+digraph finite_state_machine {
+   rankdir = LR;
+   node [shape = doublecircle, label="done", color="black" ]; LR_1;
+   node [shape = doublecircle, label="refused", color="black" ]; LR_2;
+   node [shape = circle, label="asked", color="black" ]; LR_3;
+   node [shape = none, label = "" ]; LR_4;
+   node [shape = circle, label="start", color="black" ]; LR_5;
+   LR_3 -> LR_2 [ label = "performative: refuse\nsender: ?broker\nreceiver: ?player\ncontent: portfolio" ];
+   LR_5 -> LR_3 [ label = "performative: query-ref\nsender: ?player\nreceiver: ?broker\ncontent: portfolio" ];
+   LR_3 -> LR_1 [ label = "performative: inform\nsender: ?broker\nreceiver: ?player\ncontent: portfolio(?portfolio)" ];
+   LR_4 -> LR_5 [ label = "" ];
+}

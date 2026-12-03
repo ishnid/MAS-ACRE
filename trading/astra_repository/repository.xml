@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><repository xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/repository.xsd">
+   <base>/home/daithi/acre/trading/astra_repository</base>
+   <namespaces>
+      <namespace name="trading.guru">
+         <protocol name="subscribe" version="1.0"/>
+      </namespace>
+      <namespace name="trading.bank">
+         <protocol name="open" version="1.0"/>
+         <protocol name="enquiry" version="1.0"/>
+      </namespace>
+      <namespace name="trading.auctioneer">
+         <protocol name="subscribe" version="1.0"/>
+      </namespace>
+      <namespace name="trading.broker">
+         <protocol name="portfolio" version="1.0"/>
+         <protocol name="price" version="1.0"/>
+         <protocol name="listing" version="1.0"/>
+         <protocol name="sell" version="1.1"/>
+         <protocol name="buy" version="1.1"/>
+      </namespace>
+      <namespace name="trading.bidder">
+         <protocol name="sell" version="1.0"/>
+      </namespace>
+   </namespaces>
+</repository>

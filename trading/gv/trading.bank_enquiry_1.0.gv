@@ -1,0 +1,14 @@
+digraph finite_state_machine {
+   rankdir = LR;
+   node [shape = doublecircle, label="done", color="black" ]; LR_1;
+   node [shape = doublecircle, label="refused", color="black" ]; LR_2;
+   node [shape = doublecircle, label="failed", color="black" ]; LR_3;
+   node [shape = circle, label="queried", color="black" ]; LR_4;
+   node [shape = none, label = "" ]; LR_5;
+   node [shape = circle, label="start", color="black" ]; LR_6;
+   LR_4 -> LR_2 [ label = "performative: refuse\nsender: ?bank\nreceiver: ?agent\ncontent: not_authorised" ];
+   LR_4 -> LR_1 [ label = "performative: inform\nsender: ?bank\nreceiver: ?agent\ncontent: balance(?id, ?amount)" ];
+   LR_6 -> LR_4 [ label = "performative: query-ref\nsender: ?agent\nreceiver: ?bank\ncontent: balance(?id)" ];
+   LR_4 -> LR_3 [ label = "performative: failure\nsender: ?bank\nreceiver: ?agent\ncontent: no_account" ];
+   LR_5 -> LR_6 [ label = "" ];
+}

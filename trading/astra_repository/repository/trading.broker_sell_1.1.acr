@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.broker</namespace>
+   <name>sell</name>
+   <version>1.1</version>
+   <states>
+      <state name="requested"/>
+      <state name="accepted"/>
+      <state name="start"/>
+      <state name="done"/>
+      <state name="failed"/>
+      <state name="rejected"/>
+      <state name="proposed"/>
+      <state name="refused"/>
+   </states>
+   <transitions>
+      <transition content="insufficientStock" from-state="accepted" performative="failure" receiver="?player" sender="?broker" to-state="failed"/>
+      <transition content="sell(?stock)" from-state="requested" performative="refuse" receiver="?player" sender="?broker" to-state="refused"/>
+      <transition content="sell(?stock, ?qty, ?value)" from-state="proposed" performative="accept-proposal" receiver="?broker" sender="?player" to-state="accepted"/>
+      <transition content="sold(?stock, ?qty, ?value)" from-state="accepted" performative="inform" receiver="?player" sender="?broker" to-state="done"/>
+      <transition content="sell(?stock, ?qty, ?value)" from-state="proposed" performative="reject-proposal" receiver="?broker" sender="?player" to-state="rejected"/>
+      <transition content="sellQuantity(?stock, ?qty)" from-state="start" performative="request" receiver="?broker" sender="?player" to-state="requested"/>
+      <transition content="sell(?stock, ??qty, ??value)" from-state="requested" performative="propose" receiver="?player" sender="?broker" to-state="proposed"/>
+      <transition content="noAccount" from-state="accepted" performative="failure" receiver="?player" sender="?broker" to-state="failed"/>
+      <transition content="sellValue(?stock, ?value)" from-state="start" performative="request" receiver="?broker" sender="?player" to-state="requested"/>
+   </transitions>
+</protocol>

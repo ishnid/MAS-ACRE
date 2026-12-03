@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+<namespace>trading.bank</namespace>
+<name>enquiry</name>
+<version>1.0</version>
+<description>Ask a banker for a customer's bank balance.</description>
+<states>
+<state name="start"/>
+<state name="done"/>
+<state name="failed"/>
+<state name="queried"/>
+<state name="refused"/>
+</states>
+<transitions>
+<transition content="no_account" from-state="queried" performative="failure" receiver="?agent" sender="?bank" to-state="failed"/>
+<transition content="balance(?id, ?amount)" from-state="queried" performative="inform" receiver="?agent" sender="?bank" to-state="done"/>
+<transition content="not_authorised" from-state="queried" performative="refuse" receiver="?agent" sender="?bank" to-state="refused"/>
+<transition content="balance(?id)" from-state="start" performative="query-ref" receiver="?bank" sender="?agent" to-state="queried"/>
+</transitions>
+</protocol>

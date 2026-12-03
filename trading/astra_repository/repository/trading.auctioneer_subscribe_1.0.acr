@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.auctioneer</namespace>
+   <name>subscribe</name>
+   <version>1.0</version>
+   <states>
+      <state name="accepted"/>
+      <state name="start"/>
+      <state name="failed"/>
+      <state name="rejected"/>
+      <state name="initiated"/>
+      <state name="called"/>
+      <state name="proposed"/>
+      <state name="refused"/>
+      <state name="subscribed"/>
+   </states>
+   <transitions>
+      <transition content="completed(?item, ?amt)" from-state="accepted" performative="inform" receiver="?player" sender="?auctioneer" to-state="subscribed"/>
+      <transition content="auctions" from-state="start" performative="subscribe" receiver="?auctioneer" sender="?player" to-state="initiated"/>
+      <transition content="subscription(auctions)" from-state="initiated" performative="refuse" receiver="?player" sender="?auctioneer" to-state="refused"/>
+      <transition content="bidFor(??item, ??amt)" from-state="subscribed" performative="cfp" receiver="?player" sender="?auctioneer" to-state="called"/>
+      <transition content="subscription(auctions)" from-state="initiated" performative="agree" receiver="?player" sender="?auctioneer" to-state="subscribed"/>
+      <transition content="bidFor(?item, ?amt)" from-state="called" performative="refuse" receiver="?auctioneer" sender="?player" to-state="subscribed"/>
+      <transition content="bidFor(?item, ?amt)" from-state="proposed" performative="accept-proposal" receiver="?player" sender="?auctioneer" to-state="accepted"/>
+      <transition content="bidFor(?item, ?amt)" from-state="called" performative="propose" receiver="?auctioneer" sender="?player" to-state="proposed"/>
+      <transition content="bidFor(?item, ??amt)" from-state="rejected" performative="cfp" receiver="?player" sender="?auctioneer" to-state="called"/>
+      <transition content="bidFor(?item, ?amt)" from-state="proposed" performative="reject-proposal" receiver="?player" sender="?auctioneer" to-state="rejected"/>
+      <transition content="bidFor(?item, ?amt)" from-state="accepted" performative="failure" receiver="?player" sender="?auctioneer" to-state="failed"/>
+   </transitions>
+</protocol>

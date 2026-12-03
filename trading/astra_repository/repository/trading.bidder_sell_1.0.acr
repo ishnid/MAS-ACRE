@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.bidder</namespace>
+   <name>sell</name>
+   <version>1.0</version>
+   <states>
+      <state name="accepted"/>
+      <state name="start"/>
+      <state name="done"/>
+      <state name="failed"/>
+      <state name="rejected"/>
+      <state name="called"/>
+      <state name="proposed"/>
+      <state name="refused"/>
+   </states>
+   <transitions>
+      <transition content="bidFor(?item, ?amt)" from-state="accepted" performative="failure" receiver="?player" sender="?bidder" to-state="failed"/>
+      <transition content="completed(?item, ?amt)" from-state="accepted" performative="inform" receiver="?player" sender="?bidder" to-state="done"/>
+      <transition content="bidFor(?item, ?amt)" from-state="called" performative="propose" receiver="?player" sender="?bidder" to-state="proposed"/>
+      <transition content="bidFor(?item)" from-state="called" performative="refuse" receiver="?player" sender="?bidder" to-state="refused"/>
+      <transition content="bidFor(?item)" from-state="start" performative="cfp" receiver="?bidder" sender="?player" to-state="called"/>
+      <transition content="bidFor(?item)" from-state="proposed" performative="reject-proposal" receiver="?bidder" sender="?player" to-state="rejected"/>
+      <transition content="bidFor(?item, ?amt)" from-state="proposed" performative="accept-proposal" receiver="?bidder" sender="?player" to-state="accepted"/>
+   </transitions>
+</protocol>

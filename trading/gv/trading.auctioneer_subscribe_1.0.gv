@@ -1,0 +1,24 @@
+digraph finite_state_machine {
+   node [shape = circle, label="rejected", color="black" ]; LR_1;
+   node [shape = circle, label="initiated", color="black" ]; LR_2;
+   node [shape = circle, label="proposed", color="black" ]; LR_3;
+   node [shape = doublecircle, label="refused", color="black" ]; LR_4;
+   node [shape = doublecircle, label="failed", color="black" ]; LR_5;
+   node [shape = circle, label="accepted", color="black" ]; LR_6;
+   node [shape = circle, label="subscribed", color="black" ]; LR_7;
+   node [shape = none, label = "" ]; LR_8;
+   node [shape = circle, label="start", color="black" ]; LR_9;
+   node [shape = circle, label="called", color="black" ]; LR_10;
+   LR_9 -> LR_2 [ label = "performative: subscribe\nsender: ?player\nreceiver: ?auctioneer\ncontent: auctions" ];
+   LR_3 -> LR_1 [ label = "performative: reject-proposal\nsender: ?auctioneer\nreceiver: ?player\ncontent: bidFor(?item, ?amt)" ];
+   LR_6 -> LR_5 [ label = "performative: failure\nsender: ?auctioneer\nreceiver: ?player\ncontent: bidFor(?item, ?amt)" ];
+   LR_1 -> LR_10 [ label = "performative: cfp\nsender: ?auctioneer\nreceiver: ?player\ncontent: bidFor(?item, ??amt)" ];
+   LR_2 -> LR_4 [ label = "performative: refuse\nsender: ?auctioneer\nreceiver: ?player\ncontent: subscribe(auctions)" ];
+   LR_2 -> LR_7 [ label = "performative: agree\nsender: ?auctioneer\nreceiver: ?player\ncontent: subscribe(auctions)" ];
+   LR_3 -> LR_6 [ label = "performative: accept-proposal\nsender: ?auctioneer\nreceiver: ?player\ncontent: bidFor(?item, ?amt)" ];
+   LR_6 -> LR_7 [ label = "performative: inform\nsender: ?auctioneer\nreceiver: ?player\ncontent: completed(?item, ?amt)" ];
+   LR_7 -> LR_10 [ label = "performative: cfp\nsender: ?auctioneer\nreceiver: ?player\ncontent: bidFor(??item, ??amt)" ];
+   LR_10 -> LR_3 [ label = "performative: propose\nsender: ?player\nreceiver: ?auctioneer\ncontent: bidFor(?item, ?amt)" ];
+   LR_10 -> LR_7 [ label = "performative: refuse\nsender: ?player\nreceiver: ?auctioneer\ncontent: bidFor(?item, ?amt)" ];
+   LR_8 -> LR_9 [ label = "" ];
+}

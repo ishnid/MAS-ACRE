@@ -1,0 +1,115 @@
+\documentclass{article}
+\usepackage[x11names, rgb]{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{snakes,arrows,shapes}
+\usepackage{amsmath}
+%
+%
+
+%
+
+%
+
+\begin{document}
+\pagestyle{empty}
+%
+%
+%
+
+\enlargethispage{100cm}
+% Start of code
+% \begin{tikzpicture}[anchor=mid,>=latex',line join=bevel,scale=0.4]
+\begin{tikzpicture}[>=latex',line join=bevel,scale=0.4]
+  \pgfsetlinewidth{1bp}
+%%
+\pgfsetcolor{black}
+  % Edge: LR_6 -> LR_7
+  \draw [->] (54.066bp,166bp) .. controls (62.734bp,166bp) and (72.586bp,166bp)  .. (92.491bp,166bp);
+  % Edge: LR_4 -> LR_3
+  \draw [->] (772.75bp,67.669bp) .. controls (783.1bp,61.725bp) and (794.59bp,56.249bp)  .. (806bp,53bp) .. controls (903.22bp,25.327bp) and (1022.5bp,30.724bp)  .. (1100.6bp,38.295bp);
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (944bp,111bp) node {performative: failure};
+  \draw (944bp,93bp) node {sender: ?bank};
+  \draw (944bp,75bp) node {receiver: ?player};
+  \draw (944bp,57bp) node {content: openAccount};
+  % Edge: LR_7 -> LR_5
+  \draw [->] (163.76bp,166bp) .. controls (209.4bp,166bp) and (289.49bp,166bp)  .. (358.42bp,166bp);
+  \draw (261bp,224bp) node {performative: request};
+  \draw (261bp,206bp) node {sender: ?player};
+  \draw (261bp,188bp) node {receiver: ?bank};
+  \draw (261bp,170bp) node {content: openAccount};
+  % Edge: LR_5 -> LR_2
+  \draw [->] (484.15bp,179.36bp) .. controls (490.84bp,180.66bp) and (497.55bp,181.9bp)  .. (504bp,183bp) .. controls (559.75bp,192.52bp) and (623.52bp,200.93bp)  .. (679.93bp,207.8bp);
+  \draw (583bp,263bp) node {performative: refuse};
+  \draw (583bp,245bp) node {sender: ?bank};
+  \draw (583bp,227bp) node {receiver: ?player};
+  \draw (583bp,209bp) node {content: openAccount};
+  % Edge: LR_5 -> LR_4
+  \draw [->] (470.17bp,124.56bp) .. controls (480.71bp,117.5bp) and (492.25bp,111.13bp)  .. (504bp,107bp) .. controls (560.23bp,87.241bp) and (628.96bp,86.423bp)  .. (686.69bp,89.849bp);
+  \draw (583bp,165bp) node {performative: agree};
+  \draw (583bp,147bp) node {sender: ?bank};
+  \draw (583bp,129bp) node {receiver: ?player};
+  \draw (583bp,111bp) node {content: openAccount};
+  % Edge: LR_4 -> LR_1
+  \draw [->] (777.02bp,115.62bp) .. controls (786.38bp,119.34bp) and (796.37bp,122.75bp)  .. (806bp,125bp) .. controls (905.89bp,148.37bp) and (1026.5bp,150.14bp)  .. (1103.9bp,148.64bp);
+  \draw (944bp,208bp) node {performative: inform};
+  \draw (944bp,190bp) node {sender: ?bank};
+  \draw (944bp,172bp) node {receiver: ?player};
+  \draw (944bp,154bp) node {content: openedAccount(?id, ?amount)};
+  % Node: LR_3
+\begin{scope}
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (1145bp,44bp) ellipse (40bp and 40bp);
+  \draw (1145bp,44bp) ellipse (44bp and 44bp);
+  \draw (1145bp,44bp) node {failed};
+\end{scope}
+  % Node: LR_2
+\begin{scope}
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (734bp,214bp) ellipse (50bp and 50bp);
+  \draw (734bp,214bp) ellipse (54bp and 54bp);
+  \draw (734bp,214bp) node {refused};
+\end{scope}
+  % Node: LR_1
+\begin{scope}
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (1145bp,147bp) ellipse (37bp and 37bp);
+  \draw (1145bp,147bp) ellipse (41bp and 41bp);
+  \draw (1145bp,147bp) node {done};
+\end{scope}
+  % Node: LR_7
+\begin{scope}
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (128bp,166bp) ellipse (35bp and 35bp);
+  \draw (128bp,166bp) node {start};
+\end{scope}
+  % Node: LR_5
+\begin{scope}
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (422bp,166bp) ellipse (63bp and 64bp);
+  \draw (422bp,166bp) node {requested};
+\end{scope}
+  % Node: LR_4
+\begin{scope}
+  \definecolor{strokecol}{rgb}{0.0,0.0,0.0};
+  \pgfsetstrokecolor{strokecol}
+  \draw (734bp,95bp) ellipse (47bp and 47bp);
+  \draw (734bp,95bp) node {agreed};
+\end{scope}
+%
+\end{tikzpicture}
+% End of code
+
+%
+\end{document}
+%
+
+
+

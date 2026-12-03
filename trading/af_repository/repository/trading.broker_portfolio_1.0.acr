@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.broker</namespace>
+   <name>portfolio</name>
+   <version>1.0</version>
+   <states>
+      <state name="asked"/>
+      <state name="start"/>
+      <state name="done"/>
+      <state name="refused"/>
+   </states>
+   <transitions>
+      <transition content="portfolio" from-state="start" performative="query-ref" receiver="?broker" sender="?player" to-state="asked"/>
+      <transition content="portfolio" from-state="asked" performative="refuse" receiver="?player" sender="?broker" to-state="refused"/>
+      <transition content="portfolio(?portfolio)" from-state="asked" performative="inform" receiver="?player" sender="?broker" to-state="done"/>
+   </transitions>
+</protocol>

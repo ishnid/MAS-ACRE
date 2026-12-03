@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><protocol xmlns="http://acre.lill.is" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://acre.lill.is http://acre.lill.is/protocol.xsd">
+   <namespace>trading.guru</namespace>
+   <name>subscribe</name>
+   <version>1.0</version>
+   <states>
+      <state name="requested"/>
+      <state name="start"/>
+      <state name="refused"/>
+      <state name="subscribed"/>
+   </states>
+   <transitions>
+      <transition content="subscription(stockTips)" from-state="requested" performative="agree" receiver="?agent" sender="?guru" to-state="subscribed"/>
+      <transition content="subscription(stockTips)" from-state="requested" performative="refuse" receiver="?agent" sender="?guru" to-state="refused"/>
+      <transition content="buy(??stock, ??rise, ??days)" from-state="subscribed" performative="inform" receiver="?agent" sender="?guru" to-state="subscribed"/>
+      <transition content="sell(??stock)" from-state="subscribed" performative="inform" receiver="?agent" sender="?guru" to-state="subscribed"/>
+      <transition content="stockTips" from-state="start" performative="subscribe" receiver="?guru" sender="?agent" to-state="requested"/>
+   </transitions>
+</protocol>
