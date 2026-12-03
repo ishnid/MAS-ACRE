@@ -6,9 +6,6 @@
 
 <p>To date, ACRE has been integrated with the Agent Factory framework and the <a href="http://www.astralanguage.com">ASTRA agent programming language</a>.</p>
 
-<h2>Downloads</h2>
-<a href="acre_downloads.md">Downloads</a>
-
 <h3>Usage</h3>
 <ul>
 <li><a href="af_acre.md">Using ACRE in Agent Factory</a></li>
